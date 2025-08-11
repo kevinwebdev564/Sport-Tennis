@@ -1,6 +1,6 @@
 export const emailTemplates = {
-  purchaseConfirmation: (sessions: number, swingStick: boolean = false) => ({
-    subject: 'Your Seattle Ball Machine Rental is Confirmed! 🎾',
+  purchaseConfirmation: (sessions: number, swingStick = false) => ({
+    subject: "Your Seattle Ball Machine Rental is Confirmed! 🎾",
     html: `
       <!DOCTYPE html>
       <html>
@@ -9,91 +9,141 @@ export const emailTemplates = {
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <title>Purchase Confirmation</title>
         </head>
-        <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f9fafb;">
-          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f8fafc; line-height: 1.6;">
+          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            
             <!-- Header -->
-            <div style="background-color: #16a34a; padding: 40px 20px; text-align: center;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: bold;">
+            <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); padding: 48px 32px; text-align: left;">
+              <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.025em;">
                 Seattle Ball Machine
               </h1>
-              <p style="color: #dcfce7; margin: 10px 0 0 0; font-size: 14px;">
+              <p style="color: rgba(255, 255, 255, 0.9); margin: 8px 0 0 0; font-size: 16px; font-weight: 400;">
                 Tennis Training Made Simple
               </p>
             </div>
             
-            <!-- Success Badge -->
-            <div style="padding: 30px 20px 0; text-align: center;">
-              <div style="display: inline-block; background-color: #dcfce7; color: #166534; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600;">
-                ✓ Payment Successful
+            <!-- Success Status -->
+            <div style="padding: 40px 32px 0; text-align: left;">
+              <div style="display: inline-flex; align-items: center; background-color: #d1fae5; color: #065f46; padding: 12px 20px; border-radius: 50px; font-size: 15px; font-weight: 600; margin-bottom: 24px;">
+                <span style="margin-right: 8px; font-size: 16px;">✓</span>
+                Payment Successful
               </div>
-            </div>
-            
-            <!-- Main Content -->
-            <div style="padding: 30px 20px;">
-              <h2 style="color: #111827; font-size: 24px; margin: 0 0 20px 0; text-align: center;">
+              <h2 style="color: #111827; font-size: 28px; font-weight: 700; margin: 0; letter-spacing: -0.025em;">
                 Thank You for Your Purchase!
               </h2>
-              
-              <div style="background-color: #f3f4f6; border-radius: 8px; padding: 20px; margin: 20px 0;">
-                <p style="color: #374151; font-size: 16px; margin: 0;">
-                  <strong>Package:</strong> ${sessions} Session${sessions > 1 ? 's' : ''}<br>
-                  ${swingStick ? '<strong>Add-on:</strong> SwingStick Phone Mount<br>' : ''}
-                  <strong>Duration:</strong> Each session is 2 hours<br>
-                  <strong>Equipment:</strong> 65 balls + basket included
-                </p>
+            </div>
+            
+            <!-- Package Details -->
+            <div style="padding: 32px;">
+              <div style="background-color: #f9fafb; border-radius: 12px; padding: 32px; margin-bottom: 32px; border: 1px solid #e5e7eb;">
+                <h3 style="color: #374151; font-size: 18px; font-weight: 600; margin: 0 0 20px 0;">
+                  Your Package Details
+                </h3>
+                <div style="space-y: 12px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                    <span style="color: #6b7280; font-size: 15px;">Sessions</span>
+                    <span style="color: #111827; font-size: 15px; font-weight: 600;">${sessions} Session${sessions > 1 ? "s" : ""}</span>
+                  </div>
+                  ${
+                    swingStick
+                      ? `
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                    <span style="color: #6b7280; font-size: 15px;">Add-on</span>
+                    <span style="color: #111827; font-size: 15px; font-weight: 600;">SwingStick Phone Mount</span>
+                  </div>
+                  `
+                      : ""
+                  }
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                    <span style="color: #6b7280; font-size: 15px;">Duration</span>
+                    <span style="color: #111827; font-size: 15px; font-weight: 600;">2 hours each</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                    <span style="color: #6b7280; font-size: 15px;">Equipment</span>
+                    <span style="color: #111827; font-size: 15px; font-weight: 600;">65 balls + basket</span>
+                  </div>
+                </div>
               </div>
               
               <!-- CTA Button -->
-              <div style="text-align: center; margin: 30px 0;">
+              <div style="text-align: left; margin: 40px 0;">
                 <a href="${process.env.NEXT_PUBLIC_URL}/rentalbooking#calendar" 
-                   style="display: inline-block; background-color: #16a34a; color: #ffffff; padding: 14px 32px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;">
-                  Schedule Your First Session →
+                   style="display: inline-block; background-color: #059669; color: #ffffff; padding: 16px 32px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; transition: background-color 0.2s; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                  Schedule Your First Session
                 </a>
               </div>
-              
-              <!-- Pickup Location -->
-              <div style="border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 30px;">
-                <h3 style="color: #111827; font-size: 18px; margin: 0 0 10px 0;">
-                  📍 Pickup Location
-                </h3>
-                <p style="color: #6b7280; font-size: 15px; line-height: 1.6; margin: 0;">
-                  2116 4th Avenue West<br>
-                  Seattle, WA 98119<br>
-                  <span style="font-size: 14px; color: #9ca3af;">
-                    The machine and balls will be on the porch for pickup
-                  </span>
-                </p>
+            </div>
+            
+            <!-- Pickup Information -->
+            <div style="background-color: #f8fafc; padding: 32px; border-top: 1px solid #e5e7eb;">
+              <div style="max-width: 400px; text-align: left;">
+                <div style="background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);">
+                  <div style="margin-bottom: 16px;">
+                    <h3 style="color: #111827; font-size: 18px; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px;">
+                      <span style="font-size: 24px;">📍</span>
+                      Pickup Location
+                    </h3>
+                  </div>
+                  <div style="color: #374151; font-size: 15px; line-height: 1.6;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">2116 4th Avenue West</div>
+                    <div style="font-weight: 600; margin-bottom: 12px;">Seattle, WA 98119</div>
+                    <div style="color: #6b7280; font-size: 14px; font-style: italic;">
+                      Equipment will be ready on the porch
+                    </div>
+                  </div>
+                </div>
               </div>
-              
-              <!-- Help Section -->
-              <div style="background-color: #fef3c7; border-radius: 8px; padding: 15px; margin: 20px 0;">
-                <p style="color: #92400e; font-size: 14px; margin: 0;">
-                  <strong>Need help?</strong> Watch our <a href="${process.env.NEXT_PUBLIC_URL}/rentalbooking#how-it-works" style="color: #92400e; text-decoration: underline;">setup video</a> or contact us anytime.
+            </div>
+            
+            <!-- Help Section -->
+            <div style="padding: 32px; background-color: #fffbeb; border-top: 1px solid #fde68a;">
+              <div style="text-align: left; max-width: 400px;">
+                <h4 style="color: #92400e; font-size: 16px; font-weight: 600; margin: 0 0 12px 0;">
+                  Need Help Getting Started?
+                </h4>
+                <p style="color: #b45309; font-size: 14px; margin: 0 0 16px 0;">
+                  Watch our setup video or contact us anytime
                 </p>
+                <a href="${process.env.NEXT_PUBLIC_URL}/rentalbooking#how-it-works" 
+                   style="color: #92400e; text-decoration: underline; font-weight: 600; font-size: 14px;">
+                  View Setup Guide →
+                </a>
               </div>
             </div>
             
             <!-- Footer -->
-            <div style="background-color: #f9fafb; padding: 20px; text-align: center; border-top: 1px solid #e5e7eb;">
-              <p style="color: #6b7280; font-size: 14px; margin: 0 0 10px 0;">
-                Questions? We're here to help!
-              </p>
-              <p style="color: #6b7280; font-size: 14px; margin: 0;">
-                📧 support@firstserveseattle.com<br>
-                📱 (253) 252-9577
-              </p>
-              <p style="color: #9ca3af; font-size: 12px; margin: 20px 0 0 0;">
-                © ${new Date().getFullYear()} Seattle Ball Machine. All rights reserved.
-              </p>
+            <div style="background-color: #111827; padding: 32px; text-align: left;">
+              <div style="margin-bottom: 20px;">
+                <p style="color: #d1d5db; font-size: 16px; font-weight: 600; margin: 0 0 8px 0;">
+                  Questions? We're here to help!
+                </p>
+                <div style="color: #9ca3af; font-size: 14px;">
+                  <div style="margin-bottom: 4px;">
+                    <a href="mailto:support@firstserveseattle.com" style="color: #60a5fa; text-decoration: none;">
+                      support@firstserveseattle.com
+                    </a>
+                  </div>
+                  <div>
+                    <a href="tel:+12532529577" style="color: #60a5fa; text-decoration: none;">
+                      (253) 252-9577
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div style="border-top: 1px solid #374151; padding-top: 20px;">
+                <p style="color: #6b7280; font-size: 12px; margin: 0;">
+                  © ${new Date().getFullYear()} Seattle Ball Machine. All rights reserved.
+                </p>
+              </div>
             </div>
           </div>
         </body>
       </html>
-    `
+    `,
   }),
 
   bookingConfirmation: (date: Date, sessionsRemaining: number, rescheduleUrl?: string, cancelUrl?: string) => ({
-    subject: 'Booking Confirmed - Seattle Ball Machine 🎾',
+    subject: "Booking Confirmed - Seattle Ball Machine 🎾",
     html: `
       <!DOCTYPE html>
       <html>
@@ -102,105 +152,141 @@ export const emailTemplates = {
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <title>Booking Confirmation</title>
         </head>
-        <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f9fafb;">
-          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f8fafc; line-height: 1.6;">
+          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            
             <!-- Header -->
-            <div style="background-color: #16a34a; padding: 40px 20px; text-align: center;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: bold;">
+            <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); padding: 48px 32px; text-align: left;">
+              <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.025em;">
                 Seattle Ball Machine
               </h1>
-              <p style="color: #dcfce7; margin: 10px 0 0 0; font-size: 14px;">
+              <p style="color: rgba(255, 255, 255, 0.9); margin: 8px 0 0 0; font-size: 16px; font-weight: 400;">
                 Tennis Training Made Simple
               </p>
             </div>
             
-            <!-- Success Badge -->
-            <div style="padding: 30px 20px 0; text-align: center;">
-              <div style="display: inline-block; background-color: #dcfce7; color: #166534; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600;">
-                ✓ Booking Confirmed
+            <!-- Success Status -->
+            <div style="padding: 40px 32px 0; text-align: left;">
+              <div style="display: inline-flex; align-items: center; background-color: #d1fae5; color: #065f46; padding: 12px 20px; border-radius: 50px; font-size: 15px; font-weight: 600; margin-bottom: 24px;">
+                <span style="margin-right: 8px; font-size: 16px;">✓</span>
+                Booking Confirmed
               </div>
-            </div>
-            
-            <!-- Main Content -->
-            <div style="padding: 30px 20px;">
-              <h2 style="color: #111827; font-size: 24px; margin: 0 0 20px 0; text-align: center;">
+              <h2 style="color: #111827; font-size: 28px; font-weight: 700; margin: 0; letter-spacing: -0.025em;">
                 See You Soon!
               </h2>
-              
-              <!-- Booking Details -->
-              <div style="background-color: #f3f4f6; border-radius: 8px; padding: 20px; margin: 20px 0;">
-                <h3 style="color: #111827; font-size: 18px; margin: 0 0 15px 0;">
-                  📅 Your Booking Details
+            </div>
+            
+            <!-- Booking Details -->
+            <div style="padding: 32px;">
+              <div style="background-color: #f9fafb; border-radius: 12px; padding: 32px; margin-bottom: 32px; border: 1px solid #e5e7eb; text-align: left;">
+                <h3 style="color: #374151; font-size: 18px; font-weight: 600; margin: 0 0 24px 0;">
+                  📅 Your Session
                 </h3>
-                <p style="color: #374151; font-size: 16px; margin: 0; line-height: 1.8;">
-                  <strong>Date:</strong> ${date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}<br>
-                  <strong>Time:</strong> ${date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}<br>
-                  <strong>Duration:</strong> 2 hours<br>
-                  <strong>Equipment:</strong> 65 balls + basket
-                </p>
+                <div style="margin-bottom: 16px;">
+                  <div style="color: #111827; font-size: 24px; font-weight: 700; margin-bottom: 4px;">
+                    ${date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+                  </div>
+                  <div style="color: #059669; font-size: 20px; font-weight: 600;">
+                    ${date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
+                  </div>
+                </div>
+                <div style="color: #6b7280; font-size: 14px;">
+                  2 hours • 65 balls + basket included
+                </div>
               </div>
               
               <!-- Sessions Remaining -->
-              <div style="text-align: center; background-color: #fef3c7; border-radius: 8px; padding: 15px; margin: 20px 0;">
-                <p style="color: #92400e; font-size: 14px; margin: 0;">
-                  <strong>${sessionsRemaining} session${sessionsRemaining !== 1 ? 's' : ''} remaining</strong> after this booking
+              <div style="text-align: left; background-color: #fffbeb; border-radius: 8px; padding: 16px; margin: 24px 0; border: 1px solid #fde68a;">
+                <p style="color: #92400e; font-size: 14px; font-weight: 600; margin: 0;">
+                  ${sessionsRemaining} session${sessionsRemaining !== 1 ? "s" : ""} remaining after this booking
                 </p>
               </div>
               
               <!-- Action Buttons -->
-              ${rescheduleUrl || cancelUrl ? `
-              <div style="text-align: center; margin: 30px 0;">
-                ${rescheduleUrl ? `
+              ${
+                rescheduleUrl || cancelUrl
+                  ? `
+              <div style="text-align: left; margin: 32px 0;">
+                ${
+                  rescheduleUrl
+                    ? `
                 <a href="${rescheduleUrl}" 
-                   style="display: inline-block; background-color: #3b82f6; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; margin: 0 10px;">
+                   style="display: inline-block; background-color: #3b82f6; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; margin: 0 8px 8px 0;">
                   Reschedule
                 </a>
-                ` : ''}
-                ${cancelUrl ? `
+                `
+                    : ""
+                }
+                ${
+                  cancelUrl
+                    ? `
                 <a href="${cancelUrl}" 
-                   style="display: inline-block; background-color: #ffffff; color: #ef4444; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; border: 1px solid #ef4444; margin: 0 10px;">
+                   style="display: inline-block; background-color: #ffffff; color: #ef4444; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; border: 1px solid #ef4444; margin: 0 8px 8px 0;">
                   Cancel Booking
                 </a>
-                ` : ''}
+                `
+                    : ""
+                }
               </div>
-              ` : ''}
-              
-              <!-- Pickup Location -->
-              <div style="border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 30px;">
-                <h3 style="color: #111827; font-size: 18px; margin: 0 0 10px 0;">
-                  📍 Pickup Location
-                </h3>
-                <p style="color: #6b7280; font-size: 15px; line-height: 1.6; margin: 0;">
-                  2116 4th Avenue West<br>
-                  Seattle, WA 98119<br>
-                  <span style="font-size: 14px; color: #9ca3af;">
-                    The machine and balls will be on the porch for pickup
-                  </span>
-                </p>
+              `
+                  : ""
+              }
+            </div>
+            
+            <!-- Pickup Information -->
+            <div style="background-color: #f8fafc; padding: 32px; border-top: 1px solid #e5e7eb;">
+              <div style="max-width: 400px; text-align: left;">
+                <div style="background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);">
+                  <div style="margin-bottom: 16px;">
+                    <h3 style="color: #111827; font-size: 18px; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px;">
+                      <span style="font-size: 24px;">📍</span>
+                      Pickup Location
+                    </h3>
+                  </div>
+                  <div style="color: #374151; font-size: 15px; line-height: 1.6;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">2116 4th Avenue West</div>
+                    <div style="font-weight: 600; margin-bottom: 12px;">Seattle, WA 98119</div>
+                    <div style="color: #6b7280; font-size: 14px; font-style: italic;">
+                      Equipment will be ready on the porch
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             
             <!-- Footer -->
-            <div style="background-color: #f9fafb; padding: 20px; text-align: center; border-top: 1px solid #e5e7eb;">
-              <p style="color: #6b7280; font-size: 14px; margin: 0 0 10px 0;">
-                Questions? We're here to help!
-              </p>
-              <p style="color: #6b7280; font-size: 14px; margin: 0;">
-                📧 support@firstserveseattle.com<br>
-                📱 (253) 252-9577
-              </p>
-              <p style="color: #9ca3af; font-size: 12px; margin: 20px 0 0 0;">
-                © ${new Date().getFullYear()} Seattle Ball Machine. All rights reserved.
-              </p>
+            <div style="background-color: #111827; padding: 32px; text-align: left;">
+              <div style="margin-bottom: 20px;">
+                <p style="color: #d1d5db; font-size: 16px; font-weight: 600; margin: 0 0 8px 0;">
+                  Questions? We're here to help!
+                </p>
+                <div style="color: #9ca3af; font-size: 14px;">
+                  <div style="margin-bottom: 4px;">
+                    <a href="mailto:support@firstserveseattle.com" style="color: #60a5fa; text-decoration: none;">
+                      support@firstserveseattle.com
+                    </a>
+                  </div>
+                  <div>
+                    <a href="tel:+12532529577" style="color: #60a5fa; text-decoration: none;">
+                      (253) 252-9577
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div style="border-top: 1px solid #374151; padding-top: 20px;">
+                <p style="color: #6b7280; font-size: 12px; margin: 0;">
+                  © ${new Date().getFullYear()} Seattle Ball Machine. All rights reserved.
+                </p>
+              </div>
             </div>
           </div>
         </body>
       </html>
-    `
+    `,
   }),
 
   bookingReminder: (date: Date, time: string) => ({
-    subject: 'Reminder: Your ball machine rental is tomorrow! 🎾',
+    subject: "Reminder: Your ball machine rental is tomorrow! 🎾",
     html: `
       <!DOCTYPE html>
       <html>
@@ -209,60 +295,66 @@ export const emailTemplates = {
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <title>Booking Reminder</title>
         </head>
-        <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f9fafb;">
-          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f8fafc; line-height: 1.6;">
+          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            
             <!-- Header -->
-            <div style="background-color: #16a34a; padding: 40px 20px; text-align: center;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: bold;">
+            <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); padding: 48px 32px; text-align: left;">
+              <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.025em;">
                 Seattle Ball Machine
               </h1>
-              <p style="color: #dcfce7; margin: 10px 0 0 0; font-size: 14px;">
+              <p style="color: rgba(255, 255, 255, 0.9); margin: 8px 0 0 0; font-size: 16px; font-weight: 400;">
                 Tennis Training Made Simple
               </p>
             </div>
             
             <!-- Reminder Badge -->
-            <div style="padding: 30px 20px 0; text-align: center;">
-              <div style="display: inline-block; background-color: #fef3c7; color: #92400e; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600;">
-                ⏰ Reminder: Tomorrow
+            <div style="padding: 40px 32px 0; text-align: left;">
+              <div style="display: inline-flex; align-items: center; background-color: #fef3c7; color: #92400e; padding: 12px 20px; border-radius: 50px; font-size: 15px; font-weight: 600; margin-bottom: 24px;">
+                <span style="margin-right: 8px; font-size: 16px;">⏰</span>
+                Tomorrow's Session
               </div>
-            </div>
-            
-            <!-- Main Content -->
-            <div style="padding: 30px 20px;">
-              <h2 style="color: #111827; font-size: 24px; margin: 0 0 20px 0; text-align: center;">
+              <h2 style="color: #111827; font-size: 28px; font-weight: 700; margin: 0; letter-spacing: -0.025em;">
                 See You Tomorrow!
               </h2>
-              
-              <div style="background-color: #f3f4f6; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center;">
-                <p style="color: #111827; font-size: 20px; margin: 0 0 10px 0; font-weight: 600;">
-                  ${time}
-                </p>
-                <p style="color: #6b7280; font-size: 16px; margin: 0;">
-                  ${date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-                </p>
+            </div>
+            
+            <!-- Session Details -->
+            <div style="padding: 32px;">
+              <div style="background-color: #f9fafb; border-radius: 12px; padding: 32px; margin-bottom: 32px; border: 1px solid #e5e7eb; text-align: left;">
+                <div style="margin-bottom: 16px;">
+                  <div style="color: #111827; font-size: 24px; font-weight: 700; margin-bottom: 4px;">
+                    ${date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+                  </div>
+                  <div style="color: #059669; font-size: 20px; font-weight: 600;">
+                    ${time}
+                  </div>
+                </div>
               </div>
               
               <!-- Pickup Location -->
-              <div style="border: 2px solid #16a34a; border-radius: 8px; padding: 20px; margin: 20px 0;">
-                <h3 style="color: #111827; font-size: 18px; margin: 0 0 10px 0;">
-                  📍 Pickup Location
-                </h3>
-                <p style="color: #374151; font-size: 15px; line-height: 1.6; margin: 0;">
-                  <strong>2116 4th Avenue West<br>
-                  Seattle, WA 98119</strong><br>
-                  <span style="font-size: 14px; color: #6b7280;">
-                    The machine and balls will be on the porch for pickup
-                  </span>
-                </p>
+              <div style="background-color: #ffffff; border: 2px solid #059669; border-radius: 12px; padding: 24px; margin-bottom: 24px; text-align: left;">
+                <div style="margin-bottom: 16px;">
+                  <h3 style="color: #111827; font-size: 18px; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 24px;">📍</span>
+                    Pickup Location
+                  </h3>
+                </div>
+                <div style="color: #374151; font-size: 15px; line-height: 1.6;">
+                  <div style="font-weight: 700; font-size: 16px; margin-bottom: 4px;">2116 4th Avenue West</div>
+                  <div style="font-weight: 700; font-size: 16px; margin-bottom: 12px;">Seattle, WA 98119</div>
+                  <div style="color: #6b7280; font-size: 14px; font-style: italic;">
+                    Equipment will be ready on the porch
+                  </div>
+                </div>
               </div>
               
               <!-- Tips -->
-              <div style="background-color: #dcfce7; border-radius: 8px; padding: 15px; margin: 20px 0;">
-                <p style="color: #166534; font-size: 14px; margin: 0 0 10px 0;">
-                  <strong>💡 Quick Tips:</strong>
-                </p>
-                <ul style="color: #166534; font-size: 14px; margin: 0; padding-left: 20px;">
+              <div style="background-color: #d1fae5; border-radius: 8px; padding: 20px; margin: 20px 0;">
+                <h4 style="color: #065f46; font-size: 16px; font-weight: 600; margin: 0 0 12px 0;">
+                  💡 Quick Reminders
+                </h4>
+                <ul style="color: #047857; font-size: 14px; margin: 0; padding-left: 20px; line-height: 1.6;">
                   <li>Download the Proton Control app for easy machine control</li>
                   <li>Return equipment to the same porch location</li>
                   <li>65 balls and basket are included</li>
@@ -271,26 +363,38 @@ export const emailTemplates = {
             </div>
             
             <!-- Footer -->
-            <div style="background-color: #f9fafb; padding: 20px; text-align: center; border-top: 1px solid #e5e7eb;">
-              <p style="color: #6b7280; font-size: 14px; margin: 0 0 10px 0;">
-                Questions? We're here to help!
-              </p>
-              <p style="color: #6b7280; font-size: 14px; margin: 0;">
-                📧 support@firstserveseattle.com<br>
-                📱 (253) 252-9577
-              </p>
-              <p style="color: #9ca3af; font-size: 12px; margin: 20px 0 0 0;">
-                © ${new Date().getFullYear()} Seattle Ball Machine. All rights reserved.
-              </p>
+            <div style="background-color: #111827; padding: 32px; text-align: left;">
+              <div style="margin-bottom: 20px;">
+                <p style="color: #d1d5db; font-size: 16px; font-weight: 600; margin: 0 0 8px 0;">
+                  Questions? We're here to help!
+                </p>
+                <div style="color: #9ca3af; font-size: 14px;">
+                  <div style="margin-bottom: 4px;">
+                    <a href="mailto:support@firstserveseattle.com" style="color: #60a5fa; text-decoration: none;">
+                      support@firstserveseattle.com
+                    </a>
+                  </div>
+                  <div>
+                    <a href="tel:+12532529577" style="color: #60a5fa; text-decoration: none;">
+                      (253) 252-9577
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div style="border-top: 1px solid #374151; padding-top: 20px;">
+                <p style="color: #6b7280; font-size: 12px; margin: 0;">
+                  © ${new Date().getFullYear()} Seattle Ball Machine. All rights reserved.
+                </p>
+              </div>
             </div>
           </div>
         </body>
       </html>
-    `
+    `,
   }),
 
   bookingCancelled: () => ({
-    subject: 'Booking Cancelled - Seattle Ball Machine',
+    subject: "Booking Cancelled - Seattle Ball Machine",
     html: `
       <!DOCTYPE html>
       <html>
@@ -299,71 +403,83 @@ export const emailTemplates = {
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <title>Booking Cancelled</title>
         </head>
-        <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f9fafb;">
-          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f8fafc; line-height: 1.6;">
+          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            
             <!-- Header -->
-            <div style="background-color: #6b7280; padding: 40px 20px; text-align: center;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: bold;">
+            <div style="background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%); padding: 48px 32px; text-align: left;">
+              <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.025em;">
                 Seattle Ball Machine
               </h1>
-              <p style="color: #e5e7eb; margin: 10px 0 0 0; font-size: 14px;">
+              <p style="color: rgba(255, 255, 255, 0.9); margin: 8px 0 0 0; font-size: 16px; font-weight: 400;">
                 Tennis Training Made Simple
               </p>
             </div>
             
             <!-- Cancelled Badge -->
-            <div style="padding: 30px 20px 0; text-align: center;">
-              <div style="display: inline-block; background-color: #fee2e2; color: #991b1b; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600;">
+            <div style="padding: 40px 32px 0; text-align: left;">
+              <div style="display: inline-flex; align-items: center; background-color: #fee2e2; color: #991b1b; padding: 12px 20px; border-radius: 50px; font-size: 15px; font-weight: 600; margin-bottom: 24px;">
                 Booking Cancelled
               </div>
+              <h2 style="color: #111827; font-size: 28px; font-weight: 700; margin: 0; letter-spacing: -0.025em;">
+                Your Booking Has Been Cancelled
+              </h2>
             </div>
             
             <!-- Main Content -->
-            <div style="padding: 30px 20px;">
-              <h2 style="color: #111827; font-size: 24px; margin: 0 0 20px 0; text-align: center;">
-                Your Booking Has Been Cancelled
-              </h2>
-              
-              <div style="background-color: #dcfce7; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center;">
-                <p style="color: #166534; font-size: 16px; margin: 0;">
-                  ✓ <strong>Your session credit has been restored</strong>
+            <div style="padding: 32px;">
+              <div style="background-color: #d1fae5; border-radius: 12px; padding: 24px; margin: 24px 0; text-align: left;">
+                <p style="color: #065f46; font-size: 16px; font-weight: 600; margin: 0;">
+                  ✓ Your session credit has been restored
                 </p>
               </div>
               
-              <p style="color: #6b7280; font-size: 16px; line-height: 1.6; text-align: center; margin: 20px 0;">
+              <p style="color: #6b7280; font-size: 16px; line-height: 1.6; text-align: left; margin: 24px 0;">
                 No worries! You can book another session anytime using your available credits.
               </p>
               
               <!-- CTA Button -->
-              <div style="text-align: center; margin: 30px 0;">
+              <div style="text-align: left; margin: 32px 0;">
                 <a href="${process.env.NEXT_PUBLIC_URL}/rentalbooking#calendar" 
-                   style="display: inline-block; background-color: #16a34a; color: #ffffff; padding: 14px 32px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;">
-                  Book Another Session →
+                   style="display: inline-block; background-color: #059669; color: #ffffff; padding: 16px 32px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                  Book Another Session
                 </a>
               </div>
             </div>
             
             <!-- Footer -->
-            <div style="background-color: #f9fafb; padding: 20px; text-align: center; border-top: 1px solid #e5e7eb;">
-              <p style="color: #6b7280; font-size: 14px; margin: 0 0 10px 0;">
-                Questions? We're here to help!
-              </p>
-              <p style="color: #6b7280; font-size: 14px; margin: 0;">
-                📧 support@firstserveseattle.com<br>
-                📱 (253) 252-9577
-              </p>
-              <p style="color: #9ca3af; font-size: 12px; margin: 20px 0 0 0;">
-                © ${new Date().getFullYear()} Seattle Ball Machine. All rights reserved.
-              </p>
+            <div style="background-color: #111827; padding: 32px; text-align: left;">
+              <div style="margin-bottom: 20px;">
+                <p style="color: #d1d5db; font-size: 16px; font-weight: 600; margin: 0 0 8px 0;">
+                  Questions? We're here to help!
+                </p>
+                <div style="color: #9ca3af; font-size: 14px;">
+                  <div style="margin-bottom: 4px;">
+                    <a href="mailto:support@firstserveseattle.com" style="color: #60a5fa; text-decoration: none;">
+                      support@firstserveseattle.com
+                    </a>
+                  </div>
+                  <div>
+                    <a href="tel:+12532529577" style="color: #60a5fa; text-decoration: none;">
+                      (253) 252-9577
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div style="border-top: 1px solid #374151; padding-top: 20px;">
+                <p style="color: #6b7280; font-size: 12px; margin: 0;">
+                  © ${new Date().getFullYear()} Seattle Ball Machine. All rights reserved.
+                </p>
+              </div>
             </div>
           </div>
         </body>
       </html>
-    `
+    `,
   }),
 
   noSessionsWarning: () => ({
-    subject: '⚠️ No Sessions Available - Action Required',
+    subject: "⚠️ No Sessions Available - Action Required",
     html: `
       <!DOCTYPE html>
       <html>
@@ -372,70 +488,85 @@ export const emailTemplates = {
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <title>No Sessions Available</title>
         </head>
-        <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f9fafb;">
-          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f8fafc; line-height: 1.6;">
+          <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            
             <!-- Header -->
-            <div style="background-color: #ef4444; padding: 40px 20px; text-align: center;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: bold;">
+            <div style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); padding: 48px 32px; text-align: left;">
+              <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.025em;">
                 Seattle Ball Machine
               </h1>
-              <p style="color: #fee2e2; margin: 10px 0 0 0; font-size: 14px;">
+              <p style="color: rgba(255, 255, 255, 0.9); margin: 8px 0 0 0; font-size: 16px; font-weight: 400;">
                 Action Required
               </p>
             </div>
             
             <!-- Warning Badge -->
-            <div style="padding: 30px 20px 0; text-align: center;">
-              <div style="display: inline-block; background-color: #fee2e2; color: #991b1b; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600;">
-                ⚠️ No Sessions Available
+            <div style="padding: 40px 32px 0; text-align: left;">
+              <div style="display: inline-flex; align-items: center; background-color: #fee2e2; color: #991b1b; padding: 12px 20px; border-radius: 50px; font-size: 15px; font-weight: 600; margin-bottom: 24px;">
+                <span style="margin-right: 8px; font-size: 16px;">⚠️</span>
+                No Sessions Available
               </div>
+              <h2 style="color: #111827; font-size: 28px; font-weight: 700; margin: 0; letter-spacing: -0.025em;">
+                Your Booking is at Risk
+              </h2>
             </div>
             
             <!-- Main Content -->
-            <div style="padding: 30px 20px;">
-              <h2 style="color: #111827; font-size: 24px; margin: 0 0 20px 0; text-align: center;">
-                Your Booking is at Risk
-              </h2>
-              
-              <div style="background-color: #fee2e2; border-radius: 8px; padding: 20px; margin: 20px 0;">
-                <p style="color: #991b1b; font-size: 16px; margin: 0; text-align: center;">
-                  <strong>You've booked a session but have no credits remaining.</strong>
+            <div style="padding: 32px;">
+              <div style="background-color: #fee2e2; border-radius: 12px; padding: 24px; margin: 24px 0; text-align: left; border: 1px solid #fecaca;">
+                <p style="color: #991b1b; font-size: 16px; font-weight: 600; margin: 0;">
+                  You've booked a session but have no credits remaining.
                 </p>
               </div>
               
-              <p style="color: #6b7280; font-size: 16px; line-height: 1.6; text-align: center; margin: 20px 0;">
+              <p style="color: #6b7280; font-size: 16px; line-height: 1.6; text-align: left; margin: 24px 0;">
                 To secure your booking, please purchase additional sessions immediately.
               </p>
               
               <!-- CTA Button -->
-              <div style="text-align: center; margin: 30px 0;">
+              <div style="text-align: left; margin: 32px 0;">
                 <a href="${process.env.NEXT_PUBLIC_URL}/#pricing" 
-                   style="display: inline-block; background-color: #ef4444; color: #ffffff; padding: 14px 32px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;">
-                  Purchase Sessions Now →
+                   style="display: inline-block; background-color: #ef4444; color: #ffffff; padding: 16px 32px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                  Purchase Sessions Now
                 </a>
               </div>
               
-              <p style="color: #6b7280; font-size: 14px; text-align: center; margin: 20px 0;">
-                Your booking may be automatically cancelled if payment is not received.
-              </p>
+              <div style="background-color: #fef3c7; border-radius: 8px; padding: 16px; text-align: left; border: 1px solid #fde68a;">
+                <p style="color: #92400e; font-size: 14px; margin: 0;">
+                  Your booking may be automatically cancelled if payment is not received.
+                </p>
+              </div>
             </div>
             
             <!-- Footer -->
-            <div style="background-color: #f9fafb; padding: 20px; text-align: center; border-top: 1px solid #e5e7eb;">
-              <p style="color: #6b7280; font-size: 14px; margin: 0 0 10px 0;">
-                Questions? We're here to help!
-              </p>
-              <p style="color: #6b7280; font-size: 14px; margin: 0;">
-                📧 support@firstserveseattle.com<br>
-                📱 (253) 252-9577
-              </p>
-              <p style="color: #9ca3af; font-size: 12px; margin: 20px 0 0 0;">
-                © ${new Date().getFullYear()} Seattle Ball Machine. All rights reserved.
-              </p>
+            <div style="background-color: #111827; padding: 32px; text-align: left;">
+              <div style="margin-bottom: 20px;">
+                <p style="color: #d1d5db; font-size: 16px; font-weight: 600; margin: 0 0 8px 0;">
+                  Questions? We're here to help!
+                </p>
+                <div style="color: #9ca3af; font-size: 14px;">
+                  <div style="margin-bottom: 4px;">
+                    <a href="mailto:support@firstserveseattle.com" style="color: #60a5fa; text-decoration: none;">
+                      support@firstserveseattle.com
+                    </a>
+                  </div>
+                  <div>
+                    <a href="tel:+12532529577" style="color: #60a5fa; text-decoration: none;">
+                      (253) 252-9577
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div style="border-top: 1px solid #374151; padding-top: 20px;">
+                <p style="color: #6b7280; font-size: 12px; margin: 0;">
+                  © ${new Date().getFullYear()} Seattle Ball Machine. All rights reserved.
+                </p>
+              </div>
             </div>
           </div>
         </body>
       </html>
-    `
-  })
+    `,
+  }),
 }
